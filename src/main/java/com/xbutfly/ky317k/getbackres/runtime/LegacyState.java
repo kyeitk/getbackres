@@ -12,6 +12,7 @@ import com.xbutfly.ky317k.getbackres.params.ParamExtractor;
 import com.xbutfly.ky317k.getbackres.params.ParamSet;
 import com.xbutfly.ky317k.getbackres.params.GuiProgram;
 import com.xbutfly.ky317k.getbackres.params.ProgramExtractor;
+import com.xbutfly.ky317k.getbackres.params.FragmentCompat;
 import com.xbutfly.ky317k.getbackres.template.TemplateRenderer;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -28,6 +29,11 @@ import net.minecraft.server.packs.resources.ResourceManager;
 
 /** Each synchronous prepare has its own manager, markers and caches on its worker thread. */
 public final class LegacyState {
+    private static volatile boolean templateApplied;
+    public static void appliedSource(String source) {
+        templateApplied=source!=null&&source.contains("#define GBR_DRAW_LOCAL_QUADS 1");
+    }
+    public static boolean templateApplied() { return templateApplied; }
     private static final ThreadLocal<ReloadSession> RELOAD = new ThreadLocal<>();
     private static final ThreadLocal<Identifier> CURRENT_LOCATION = new ThreadLocal<>();
     private static final List<String> PARAM_FILES = List.of(
@@ -82,10 +88,12 @@ public final class LegacyState {
         Identifier location = CURRENT_LOCATION.get();
         if (session == null || location == null || !GbrConfig.enabled()
                 || !"minecraft".equals(location.getNamespace())
-                || !location.getPath().endsWith(".vsh")) {
+                || !(location.getPath().endsWith(".vsh") || location.getPath().endsWith(".fsh"))) {
             return null;
         }
-        String shaderId = Marker.normalizeShaderPath(location.toString());
+        boolean fragment=location.getPath().endsWith(".fsh");
+        String shaderId = Marker.normalizeShaderPath(fragment
+                ? location.toString().substring(0,location.toString().length()-4)+".vsh" : location.toString());
         if (!Marker.TARGET.equals(shaderId)) {
             return null;
         }
@@ -104,6 +112,15 @@ public final class LegacyState {
                 Getbackres.LOG.info("[getbackres][dry_run] {} shaderPack={} markerPack={} | {}",
                         shaderId, resource.sourcePackId(), marker.packId(), params.describe());
                 return null;
+            }
+            if (fragment) {
+                try (var reader=resource.openAsReader()) {
+                    String converted=FragmentCompat.adapt(TextInput.read(reader,TextInput.PARAM_LIMIT));
+                    if(converted!=null)Getbackres.LOG.info("[getbackres] 已适配同包旧片元接口：{}",marker.packId());
+                    return converted;
+                } catch(IOException error) {
+                    throw new IllegalArgumentException("Cannot read fragment source",error);
+                }
             }
             String source = session.sources().computeIfAbsent(marker.packId(),
                     id -> TemplateRenderer.render(program, true, GbrConfig.debugVisual()));

@@ -1,10 +1,11 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 // ============================================================================
-// getbackres 模板：Minecraft 26.2 的 position_tex_color.vsh 等价实现
+// getbackres 模板：Minecraft 26.3 的 position_tex_color.vsh 等价实现
 // 由 mod 在运行时注入，参数块替换下面那行占位符。
 //
-// 注意：26.2 的 position_tex_color 属于启动期必需着色器，官方源码里明确写了
+// 注意：26.3 的 position_tex_color 属于启动期必需着色器，官方源码里明确写了
 // 不能用 #moj_import（"Can't moj_import in things used during startup"）。
 // 所以 DynamicTransforms 与 Projection 两个 uniform 块必须在此内联声明，
 // 不能改成 import，否则启动阶段会缺定义。
@@ -17,9 +18,9 @@
 
 layout(std140) uniform DynamicTransforms {
     mat4 ModelViewMat;
+    mat4 TextureMat;
     vec4 ColorModulator;
     vec3 ModelOffset;
-    mat4 TextureMat;
 };
 
 layout(std140) uniform Projection {
@@ -30,12 +31,12 @@ layout(std140) uniform Projection {
 
 uniform sampler2D Sampler0;
 
-in vec3 Position;
-in vec2 UV0;
-in vec4 Color;
+layout(location = 0) in vec3 Position;
+layout(location = 1) in vec2 UV0;
+layout(location = 2) in vec4 Color;
 
-out vec2 texCoord0;
-out vec4 vertexColor;
+layout(location = 0) out vec2 texCoord0;
+layout(location = 1) out vec4 vertexColor;
 
 const vec2 GBR_CORNERS[4] = vec2[4](GBR_C0, GBR_C1, GBR_C2, GBR_C3);
 const vec2 GBR_OFFSETS[4] = vec2[4](GBR_O0, GBR_O1, GBR_O2, GBR_O3);
@@ -87,7 +88,7 @@ void main() {
     vertexColor = Color;
 
 #if GBR_DEBUG_VIS == 1
-    // 诊断通道：把四个角的顶点序号画成不同亮度，用来确认 gl_VertexID % 4 的相位。
+    // 诊断通道：把四个角的顶点序号画成不同亮度，用来确认 gl_VertexIndex % 4 的相位。
     vertexColor = vec4(float(GBR_VID % 4) / 3.0, 0.0, 0.0, 1.0);
 #endif
 

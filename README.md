@@ -9,7 +9,7 @@ Fabric 客户端模组，为旧 `maino/1` 材质包恢复 GUI 贴图扩展和受
 | `main` | 26.2 | 0.18.4 | 25+ |
 | `26.3` | 26.3 | 0.19.5 | 25+ |
 
-当前分支：**main / Minecraft 26.2**。两个版本分别维护和编译，不通用。无需 Fabric API。
+当前分支：**26.3 / Minecraft 26.3**。两个版本分别维护和编译，不通用。无需 Fabric API。
 
 从 [Releases](https://github.com/kyeitk/getbackres/releases) 下载对应 Minecraft 版本的模组 JAR，放入游戏 `mods` 目录。升级时移除旧版 JAR，重启客户端。
 
@@ -19,7 +19,7 @@ Fabric 客户端模组，为旧 `maino/1` 材质包恢复 GUI 贴图扩展和受
 
 支持同包参数读取、颜色标记驱动的几何扩展和位移、GUI 批处理顶点相位修正。网格动画支持顺序及往返播放，读取原包的 `frames`、`turn`、`speed`、`zfdf`、`onesize`、`anivertex`，使用原生 `Globals.GameTime` 选择帧和图集 UV。
 
-不是通用 GLSL 翻译器。随机帧模式、复杂宏、外部条件及未知控制流程会被拒绝，日志会给出原因。拒绝接管后保留原 shader，不保证旧 shader 自身兼容当前游戏。大尺寸帧图集需要相应显存与内存。
+这不是通用 GLSL 翻译器。随机帧模式、复杂宏、外部条件及未知控制流程会被拒绝，日志会给出原因。拒绝接管后保留原 shader，不保证旧 shader 自身兼容当前游戏。大尺寸帧图集需要相应显存与内存。
 
 ## 资源包协议
 
@@ -57,7 +57,7 @@ Fabric 客户端模组，为旧 `maino/1` 材质包恢复 GUI 贴图扩展和受
 .\gradlew.bat build
 ```
 
-Linux/macOS：`chmod +x gradlew` 后执行 `./gradlew build`。首次构建需要联网下载 Gradle 与 Minecraft/Fabric 依赖。产物位于 `build/libs`，带 `-sources` 的 JAR 只用于源码查看，不放进 mods。
+Linux/macOS：`chmod +x gradlew` 后执行 `./gradlew build`。首次构建需要联网下载 Gradle 与 Minecraft/Fabric 依赖。产物位于 `build/libs`，带 `-sources` 的 JAR 只用于源码查看，不能放进 mods。
 
 ## 署名
 

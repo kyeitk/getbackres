@@ -19,7 +19,7 @@ public final class TemplateRenderer {
     private static final String PLACEHOLDER = "%%GBR_PARAMS%%";
 
     /** 当前模板采用 gl_VertexID；后端与版本适配需要独立验证，不能仅替换此常量。 */
-    private static final String VERTEX_ID_26_2 = "gl_VertexID";
+    private static final String VERTEX_ID_26_3 = "gl_VertexIndex";
 
     private static volatile String template;
 
@@ -31,7 +31,7 @@ public final class TemplateRenderer {
     }
 
     public static String render(GuiProgram program, boolean enable, boolean debugVisual) {
-        String macros = program.params().macroBlock(enable, debugVisual, VERTEX_ID_26_2);
+        String macros = program.params().macroBlock(enable, debugVisual, VERTEX_ID_26_3);
         return template().replace(PLACEHOLDER, macros)
                 .replace("%%GBR_ANIMATION_GLOBALS%%", program.animation() == null ? "" : GLOBALS)
                 .replace("%%GBR_EXT_DECL%%", declarations(program))
@@ -42,10 +42,10 @@ public final class TemplateRenderer {
     private static final String GLOBALS = """
         layout(std140) uniform Globals {
             ivec3 CameraBlockPos;
-            vec3 CameraOffset;
-            vec2 ScreenSize;
             float GlintAlpha;
+            vec3 CameraOffset;
             float GameTime;
+            vec2 ScreenSize;
             int MenuBlurRadius;
             int UseRgss;
         };
