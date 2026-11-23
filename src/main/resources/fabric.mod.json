@@ -1,0 +1,29 @@
+{
+    "schemaVersion": 1,
+    "id": "getbackres",
+    "version": "${version}",
+    "name": "Getbackres",
+    "description": "把材质还给我：在 Minecraft 26.2 上恢复资源包的 GUI 贴图扩展与受限 maino 帧图集动画。",
+    "authors": [
+        "xbutfly",
+        "Kyeitk"
+    ],
+    "contact": {
+        "homepage": "https://space.bilibili.com/"
+    },
+    "license": "All-Rights-Reserved",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "com.xbutfly.ky317k.getbackres.Getbackres"
+        ]
+    },
+    "mixins": [
+        "getbackres.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${loader_version}",
+        "minecraft": "~26.2",
+        "java": ">=25"
+    }
+}

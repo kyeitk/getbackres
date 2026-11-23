@@ -1,0 +1,8 @@
+* text=auto
+*.java text eol=lf
+*.glsl text eol=lf
+*.vsh text eol=lf
+*.json text eol=lf
+*.bat text eol=crlf
+gradlew text eol=lf
+*.jar binary

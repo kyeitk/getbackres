@@ -1,0 +1,12 @@
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/build.gradle
+!/settings.gradle
+!/gradle.properties
+!/gradlew
+!/gradlew.bat
+!/gradle/
+!/src/
+**/*.class

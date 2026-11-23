@@ -1,0 +1,12 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.xbutfly.ky317k.getbackres.mixin",
+    "client": [
+        "ShaderManagerMixin",
+        "GuiRendererMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
